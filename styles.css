@@ -1,0 +1,72 @@
+* { box-sizing: border-box; user-select: none; -webkit-user-drag: none; }
+body { margin: 0; background: transparent !important; font-family: "Comic Sans MS", "Segoe UI", sans-serif; }
+.speedometer { position: fixed; right: 15px; bottom: 15px; width: 240px; color: #8a2457; }
+.momo { display: block; width: 120px; margin: 0 auto -16px; position: relative; overflow: visible; }
+.fur { fill: #fff6fa; stroke: #ff78ae; stroke-width: 3; stroke-linejoin: round; }
+.inner, .blush { fill: #ffa9cb; }
+.bow { fill: #ff4f97; }
+.momo g { fill: #6b1c45; }
+.momo g.blush { fill: #ffa9cb; }
+.momo .shine { fill: #fff; }
+.momo .line, .momo .vein { fill: none; stroke: #6b1c45; stroke-width: 3; stroke-linecap: round; }
+.momo .vein { stroke: #e0003c; }
+.momo text { font: bold 12px sans-serif; fill: #ff4f97; }
+.momo .sleep, .momo .angry, .off .momo .happy { display: none; }
+.off .momo .sleep { display: inline; }
+
+.card { background: #ffe3efee; border: 3px solid #ff78ae; border-radius: 28px; padding: 16px 14px 8px; }
+.card p { margin: 0; text-align: center; font-size: 11px; font-weight: bold; }
+.meter { background: #fff; border-radius: 9px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: #ff5fa2; border-radius: 9px; }
+.main { display: flex; justify-content: space-between; align-items: center; margin: 4px 0; }
+.main small { display: block; font-size: 10px; }
+.gearbox { width: 52px; height: 52px; border-radius: 50%; background: #fff; text-align: center; padding-top: 4px; }
+.gearbox b { display: block; font-size: 24px; line-height: 30px; }
+.speedbox { text-align: right; }
+.speedbox b { display: block; font-size: 44px; line-height: 46px; }
+.meters { display: grid; grid-template-columns: auto 1fr 34px; gap: 4px 6px; align-items: center; font-size: 10px; }
+.meters em { font-style: normal; text-align: right; }
+.meter { height: 8px; }
+.icons { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 4px; }
+.icons span { font-size: 10px; font-weight: bold; padding: 3px 7px; border-radius: 10px; background: #fff; opacity: .4; }
+.icons .on { opacity: 1; background: #ff5fa2; color: #fff; }
+.icons .high { opacity: 1; background: #7a5cff; color: #fff; }
+.icons #left.on, .icons #right.on { animation: blink .7s steps(1) infinite; }
+.low i { background: #e0003c; }
+
+/* RPM merah: Momo marah */
+.redline .momo { animation: shake .12s linear infinite; }
+.redline .momo .happy { display: none; }
+.redline .momo .angry { display: inline; }
+.redline .fur { fill: #ffb3b3; stroke: #e0003c; }
+.redline .card { background: #ffd0d8f2; border-color: #e0003c; color: #9c0030; }
+.redline .hearts .on { color: #e0003c; animation: pop .25s infinite alternate; }
+
+@keyframes shake { 25% { transform: translateX(-3px) rotate(-3deg); } 75% { transform: translateX(3px) rotate(3deg); } }
+@keyframes blink { 50% { opacity: .35; } }
+
+/* detail imut */
+.momo { width: 140px; z-index: 1; margin-bottom: -20px; }
+.tail { fill: none; stroke: #ff78ae; stroke-width: 9; stroke-linecap: round; transform-origin: 100px 80px; animation: wag 1.8s ease-in-out infinite alternate; }
+.off .tail { animation: none; }
+.whisk { fill: none; stroke: #ff9dc4; stroke-width: 2; stroke-linecap: round; }
+.nose { fill: #ff4f97; }
+.collar { fill: none; stroke: #ff4f97; stroke-width: 5; stroke-linecap: round; }
+.bell { fill: #ffd45c; stroke: #c98a00; stroke-width: 1.5; }
+.momo g.paw { fill: #fff6fa; stroke: #ff78ae; stroke-width: 2.5; }
+.momo g.steam { display: none; fill: #fff; stroke: #e0003c; stroke-width: 1.5; }
+.redline .momo g.steam { display: inline; animation: puff .5s infinite alternate; }
+.happy ellipse { transform-box: fill-box; transform-origin: center; animation: kedip 4s infinite; }
+.card { border-style: double; border-width: 6px; box-shadow: 0 0 0 3px #fff, 0 6px 16px #ff5fa266;
+    background: radial-gradient(#fff9 2.5px, transparent 3px) 0 0 / 18px 18px, #ffd9eaf2; }
+.hearts { display: flex; justify-content: space-between; margin-top: 4px; font-size: 19px; line-height: 20px; }
+.hearts i { font-style: normal; color: #fff; -webkit-text-stroke: 1px #ff78ae; }
+.hearts i.on { color: #ff4f97; }
+.hearts i:nth-child(n+9) { -webkit-text-stroke-color: #e0003c; }
+.gearbox { border: 2px dashed #ff78ae; }
+@keyframes wag { to { transform: rotate(14deg); } }
+@keyframes kedip { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes puff { to { opacity: .3; } }
+@keyframes pop { to { transform: scale(1.2); } }
+.card { padding: 26px 10px 8px; }
+.icons span { white-space: nowrap; font-size: 9px; padding: 3px 5px; }

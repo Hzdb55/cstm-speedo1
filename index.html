@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momo Speedometer</title>
+    <style>
+* { box-sizing: border-box; user-select: none; -webkit-user-drag: none; }
+body { margin: 0; background: transparent !important; font-family: "Comic Sans MS", "Segoe UI", sans-serif; }
+.speedometer { position: fixed; right: 15px; bottom: 15px; width: 240px; color: #8a2457; }
+.momo { display: block; width: 120px; margin: 0 auto -16px; position: relative; overflow: visible; }
+.fur { fill: #fff6fa; stroke: #ff78ae; stroke-width: 3; stroke-linejoin: round; }
+.inner, .blush { fill: #ffa9cb; }
+.bow { fill: #ff4f97; }
+.momo g { fill: #6b1c45; }
+.momo g.blush { fill: #ffa9cb; }
+.momo .shine { fill: #fff; }
+.momo .line, .momo .vein { fill: none; stroke: #6b1c45; stroke-width: 3; stroke-linecap: round; }
+.momo .vein { stroke: #e0003c; }
+.momo text { font: bold 12px sans-serif; fill: #ff4f97; }
+.momo .sleep, .momo .angry, .off .momo .happy { display: none; }
+.off .momo .sleep { display: inline; }
+
+.card { background: #ffe3efee; border: 3px solid #ff78ae; border-radius: 28px; padding: 16px 14px 8px; }
+.card p { margin: 0; text-align: center; font-size: 11px; font-weight: bold; }
+.meter { background: #fff; border-radius: 9px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: #ff5fa2; border-radius: 9px; }
+.main { display: flex; justify-content: space-between; align-items: center; margin: 4px 0; }
+.main small { display: block; font-size: 10px; }
+.gearbox { width: 52px; height: 52px; border-radius: 50%; background: #fff; text-align: center; padding-top: 4px; }
+.gearbox b { display: block; font-size: 24px; line-height: 30px; }
+.speedbox { text-align: right; }
+.speedbox b { display: block; font-size: 44px; line-height: 46px; }
+.meters { display: grid; grid-template-columns: auto 1fr 34px; gap: 4px 6px; align-items: center; font-size: 10px; }
+.meters em { font-style: normal; text-align: right; }
+.meter { height: 8px; }
+.icons { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 4px; }
+.icons span { font-size: 10px; font-weight: bold; padding: 3px 7px; border-radius: 10px; background: #fff; opacity: .4; }
+.icons .on { opacity: 1; background: #ff5fa2; color: #fff; }
+.icons .high { opacity: 1; background: #7a5cff; color: #fff; }
+.icons #left.on, .icons #right.on { animation: blink .7s steps(1) infinite; }
+.low i { background: #e0003c; }
+
+/* RPM merah: Momo marah */
+.redline .momo { animation: shake .12s linear infinite; }
+.redline .momo .happy { display: none; }
+.redline .momo .angry { display: inline; }
+.redline .fur { fill: #ffb3b3; stroke: #e0003c; }
+.redline .card { background: #ffd0d8f2; border-color: #e0003c; color: #9c0030; }
+.redline .hearts .on { color: #e0003c; animation: pop .25s infinite alternate; }
+
+@keyframes shake { 25% { transform: translateX(-3px) rotate(-3deg); } 75% { transform: translateX(3px) rotate(3deg); } }
+@keyframes blink { 50% { opacity: .35; } }
+
+/* detail imut */
+.momo { width: 140px; z-index: 1; margin-bottom: -20px; }
+.tail { fill: none; stroke: #ff78ae; stroke-width: 9; stroke-linecap: round; transform-origin: 100px 80px; animation: wag 1.8s ease-in-out infinite alternate; }
+.off .tail { animation: none; }
+.whisk { fill: none; stroke: #ff9dc4; stroke-width: 2; stroke-linecap: round; }
+.nose { fill: #ff4f97; }
+.collar { fill: none; stroke: #ff4f97; stroke-width: 5; stroke-linecap: round; }
+.bell { fill: #ffd45c; stroke: #c98a00; stroke-width: 1.5; }
+.momo g.paw { fill: #fff6fa; stroke: #ff78ae; stroke-width: 2.5; }
+.momo g.steam { display: none; fill: #fff; stroke: #e0003c; stroke-width: 1.5; }
+.redline .momo g.steam { display: inline; animation: puff .5s infinite alternate; }
+.happy ellipse { transform-box: fill-box; transform-origin: center; animation: kedip 4s infinite; }
+.card { border-style: double; border-width: 6px; box-shadow: 0 0 0 3px #fff, 0 6px 16px #ff5fa266;
+    background: radial-gradient(#fff9 2.5px, transparent 3px) 0 0 / 18px 18px, #ffd9eaf2; }
+.hearts { display: flex; justify-content: space-between; margin-top: 4px; font-size: 19px; line-height: 20px; }
+.hearts i { font-style: normal; color: #fff; -webkit-text-stroke: 1px #ff78ae; }
+.hearts i.on { color: #ff4f97; }
+.hearts i:nth-child(n+9) { -webkit-text-stroke-color: #e0003c; }
+.gearbox { border: 2px dashed #ff78ae; }
+@keyframes wag { to { transform: rotate(14deg); } }
+@keyframes kedip { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes puff { to { opacity: .3; } }
+@keyframes pop { to { transform: scale(1.2); } }
+.card { padding: 26px 10px 8px; }
+.icons span { white-space: nowrap; font-size: 9px; padding: 3px 5px; }
+
+/* ukuran & posisi */
+.speedometer { right: 28px; bottom: 60px; transform: scale(1.35); transform-origin: bottom right; cursor: move; touch-action: none; }
+/* hiasan */
+.card { position: relative; border-radius: 34px; padding-bottom: 14px; }
+.deco { position: absolute; pointer-events: none; overflow: visible; }
+.cloud { bottom: -16px; fill: #fff; stroke: #ffabd0; stroke-width: 2.5; animation: apung 3s ease-in-out infinite alternate; }
+.c1 { left: -28px; width: 66px; height: 37px; } .c2 { right: -22px; width: 58px; height: 33px; animation-delay: -1.5s; }
+.cloud .eye, .dino .eye { fill: #6b1c45; stroke: none; }
+.mouth { fill: none; stroke: #6b1c45; stroke-width: 1.8; stroke-linecap: round; }
+.dino { left: -20px; top: -52px; animation: apung 2.2s ease-in-out infinite alternate; }
+.dino .skin { fill: #ff9fc8; stroke: #e85c9a; stroke-width: 2.5; } .dino .spike { fill: #ffd45c; }
+.dino .belly { fill: #ffd9ea; } .dino .shine { fill: #fff; } .dino .drop { fill: #8fd4ff; display: none; }
+.redline .dino .drop { display: inline; } .redline .dino { animation: shake .15s linear infinite; }
+.star { color: #ff6fae; text-shadow: 0 0 4px #fff, 0 0 8px #fff; font-size: 17px; animation: kelip 1.6s infinite alternate; }
+.s1 { right: -16px; top: -6px; } .s2 { right: 12px; top: -30px; animation-delay: -.6s; }
+.s3 { left: -18px; top: 96px; animation-delay: -1s; } .s4 { right: -14px; top: 120px; animation-delay: -.3s; }
+@keyframes apung { to { translate: 0 -5px; } }
+@keyframes kelip { to { opacity: .3; scale: .7; } }
+</style>
+</head>
+<body>
+    <main class="speedometer off">
+        <svg class="momo" width="140" height="107" viewBox="0 0 120 92" aria-hidden="true">
+            <path class="tail" d="M100 80 Q128 76 112 48"/>
+            <path class="fur" d="M18 50 L20 8 L48 26 Z M102 50 L100 8 L72 26 Z"/>
+            <path class="inner" d="M25 34 L26 18 L40 28 Z M95 34 L94 18 L80 28 Z"/>
+            <ellipse class="fur" cx="60" cy="57" rx="46" ry="34"/>
+            <path class="whisk" d="M20 62 L2 59 M20 69 L4 73 M100 62 L118 59 M100 69 L116 73"/>
+            <path class="whisk" d="M55 29 L57 36 M60 28 V37 M65 29 L63 36"/>
+            <path class="bow" d="M84 26 L70 16 V36 Z M84 26 L98 16 V36 Z"/>
+            <circle class="bow" cx="84" cy="26" r="5"/>
+            <g class="blush"><ellipse cx="29" cy="66" rx="8" ry="5"/><ellipse cx="91" cy="66" rx="8" ry="5"/></g>
+            <g class="happy">
+                <ellipse cx="42" cy="55" rx="5" ry="7"/><ellipse cx="78" cy="55" rx="5" ry="7"/>
+                <circle class="shine" cx="44" cy="52" r="2.4"/><circle class="shine" cx="80" cy="52" r="2.4"/><circle class="shine" cx="40" cy="58" r="1.2"/><circle class="shine" cx="76" cy="58" r="1.2"/>
+                <path class="line" d="M36 50 L31 47 M84 50 L89 47"/>
+                <path class="line" d="M51 68 Q55.5 74 60 68 Q64.5 74 69 68"/>
+            </g>
+            <g class="sleep">
+                <path class="line" d="M35 56 Q42 61 49 56 M71 56 Q78 61 85 56 M55 70 H65"/>
+                <text x="101" y="50">z z</text>
+            </g>
+            <g class="angry">
+                <path class="line" d="M33 45 L50 53 M87 45 L70 53"/>
+                <circle cx="43" cy="58" r="5"/><circle cx="77" cy="58" r="5"/>
+                <path d="M50 76 Q60 62 70 76 Z"/>
+                <path class="vein" d="M25 34 q7 2 7 -6 M38 34 q-7 2 -6 -6 M25 41 q7 -2 7 6 M38 41 q-7 -2 -6 6"/>
+            </g>
+            <path class="nose" d="M57 63 H63 L60 66 Z"/>
+            <path class="collar" d="M38 87 Q60 96 82 87"/><circle class="bell" cx="60" cy="93" r="5"/>
+            <g class="paw"><ellipse cx="25" cy="90" rx="11" ry="8"/><ellipse cx="95" cy="90" rx="11" ry="8"/></g>
+            <g class="steam"><circle cx="8" cy="30" r="6"/><circle cx="3" cy="20" r="4"/><circle cx="112" cy="30" r="6"/><circle cx="117" cy="20" r="4"/></g>
+        </svg>
+        <div class="card">
+<svg class="deco dino" width="58" height="62" viewBox="0 0 58 62">
+<path class="spike" d="M17 8l5-7 5 6 6-4 2 9 9 0-4 8"/>
+<path class="skin" d="M14 22C14 2 46 4 46 24C46 32 40 34 36 34C44 40 46 50 56 52C46 62 14 64 12 50C11 44 14 40 18 36C4 36 2 28 14 22Z"/>
+<ellipse class="belly" cx="24" cy="49" rx="8" ry="9"/><circle class="eye" cx="22" cy="19" r="3"/><circle class="shine" cx="23" cy="18" r="1"/>
+<ellipse class="belly" cx="28" cy="25" rx="4" ry="2.500"/><path class="mouth" d="M10 28q6 3 11 0"/><path class="drop" d="M44 6q6 9 0 11q-6-2 0-11"/></svg><b class="deco star s1">✦</b><b class="deco star s2">♡</b><b class="deco star s3">✧</b><b class="deco star s4">✦</b><svg class="deco cloud c1" width="78" height="44" viewBox="0 0 78 44"><path d="M16 40C2 40 0 22 15 21C14 7 34 2 40 15C50 7 66 14 62 24C77 22 80 40 64 40Z"/><circle cx="30" cy="29" r="2" class="eye"/><circle cx="46" cy="29" r="2" class="eye"/><path class="mouth" d="M35 31q3 3 6 0"/></svg><svg class="deco cloud c2" width="78" height="44" viewBox="0 0 78 44"><path d="M16 40C2 40 0 22 15 21C14 7 34 2 40 15C50 7 66 14 62 24C77 22 80 40 64 40Z"/><circle cx="30" cy="29" r="2" class="eye"/><circle cx="46" cy="29" r="2" class="eye"/><path class="mouth" d="M35 31q3 3 6 0"/></svg>
+            <p class="mood" id="mood">Momo lagi bobo</p>
+            <div class="hearts" id="rpm"><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i></div>
+            <div class="main">
+                <div class="gearbox"><b id="gear">R</b><small>gigi</small></div>
+                <div class="speedbox"><b id="speed">0</b><small id="unit">MPH</small></div>
+            </div>
+            <div class="meters">
+                <span>⛽ Bensin</span><div class="meter"><i id="fuelbar"></i></div><em id="fuel">0%</em>
+                <span>💗 Body</span><div class="meter"><i id="healthbar"></i></div><em id="health">0%</em>
+            </div>
+            <div class="icons">
+                <span id="left">◀</span>
+                <span id="engine">🔑 Mesin</span>
+                <span id="headlights">💡 Lampu</span>
+                <span id="seatbelts">🎀 Belt</span>
+                <span id="right">▶</span>
+            </div>
+            <p class="odo" id="odometer">0.0 Miles</p>
+        </div>
+    </main>
+    <script>
+let elements = {};
+let speedMode = 1;
+let engineOn = false;
+let redline = false;
+const levels = { fuel: 1, health: 1 };
+
+// Batas RPM merah (0 - 1). Ubah di sini kalau mau Momo lebih cepat/lambat marah.
+const REDLINE_ON = 0.85;
+const REDLINE_OFF = 0.80;
+
+const clamp = v => Math.min(1, Math.max(0, Number(v) || 0));
+const toggle = (el, name, state) => el.classList.toggle(name, !!state);
+
+function updateMood() {
+    toggle(elements.root, 'off', !engineOn);
+    toggle(elements.root, 'redline', engineOn && redline);
+    elements.mood.innerText = !engineOn ? 'Momo lagi bobo'
+        : redline ? 'Ihh pelan-pelan dong!!'
+        : levels.fuel < 0.2 ? 'Momo laper, isi bensin ya 🥺'
+        : levels.health < 0.2 ? 'Aduh, bawa ke bengkel dong 😿' : 'Momo siap jalan~ ♡';
+}
+
+function setMeter(name, value) {
+    const v = clamp(value);
+    levels[name] = v;
+    elements[name].innerText = `${Math.round(v * 100)}%`;
+    elements[name + 'bar'].style.width = `${v * 100}%`;
+    toggle(elements[name + 'bar'].parentElement, 'low', v < 0.2);
+    updateMood();
+}
+
+/**
+ * Updates the display of the engine state.
+ *
+ * @param {boolean} state If true, the engine is on; otherwise, it is off.
+ * @description Sets the engine state display based on the provided boolean state.
+ */
+function setEngine(state) {
+    engineOn = !!state;
+    toggle(elements.engine, 'on', engineOn);
+    updateMood();
+}
+
+/**
+ * Updates the speed display based on the current speed mode.
+ * @param {number} speed - The speed value in meters per second (m/s).
+ * @description Converts the speed value to the current speed mode and updates the display.
+ */
+function setSpeed(speed) {
+    const factor = speedMode === 1 ? 2.236936 : speedMode === 2 ? 1.943844 : 3.6;
+    elements.speed.innerText = Math.round(speed * factor);
+}
+
+/**
+ * Updates the RPM (Revolutions Per Minute) display.
+ * @param {number} rpm - The RPM value to display. (0 to 1).
+ */
+function setRPM(rpm) {
+    const v = clamp(rpm);
+    const filled = Math.round(v * 10);
+    [...elements.rpm.children].forEach((h, i) => toggle(h, 'on', i < filled));
+    redline = v >= (redline ? REDLINE_OFF : REDLINE_ON);
+    updateMood();
+}
+
+/**
+ * Updates the fuel level display as a percentage.
+ * @param {number} fuel - The fuel level (0 to 1).
+ */
+function setFuel(fuel) {
+    setMeter('fuel', fuel);
+}
+
+/**
+ * Updates the vehicle health display as a percentage.
+ * @param {number} health - The vehicle health level (0 to 1).
+ */
+function setHealth(health) {
+    setMeter('health', health);
+}
+
+/**
+ * Updates the current gear display.
+ * @param {number} gear - The current gear to display. 0 represents neutral/reverse.
+ */
+function setGear(gear) {
+    elements.gear.innerText = Number(gear) === 0 ? 'R' : String(gear);
+}
+
+/**
+ * Updates the headlights status display.
+ * @param {number} state - The headlight state (0: Off, 1: On, 2: High Beam).
+ */
+function setHeadlights(state) {
+    toggle(elements.headlights, 'on', state === 1);
+    toggle(elements.headlights, 'high', state === 2);
+}
+
+/**
+ * Sets the state of the left turn indicator and updates the display.
+ * @param {boolean} state - If true, turns the left indicator on; otherwise, turns it off.
+ */
+function setLeftIndicator(state) {
+    toggle(elements.left, 'on', state);
+}
+
+/**
+ * Sets the state of the right turn indicator and updates the display.
+ * @param {boolean} state - If true, turns the right indicator on; otherwise, turns it off.
+ */
+function setRightIndicator(state) {
+    toggle(elements.right, 'on', state);
+}
+
+/**
+ * Updates the seatbelt status display.
+ * @param {boolean} state - If true, indicates seatbelts are fastened; otherwise, indicates they are not.
+ */
+function setSeatbelts(state) {
+    toggle(elements.seatbelts, 'on', state);
+}
+
+/**
+ * Sets the speed display mode and updates the speed unit display.
+ * @param {number} mode - The speed mode to set (0: KMH, 1: MPH, 2: Knots).
+ */
+function setSpeedMode(mode) {
+    speedMode = mode;
+    elements.unit.innerText = mode === 1 ? 'MPH' : mode === 2 ? 'Knots' : 'KMH';
+}
+
+/**
+ * Updates the odometer display.
+ * @param {number} distance - The distance in miles.
+ */
+function setOdometer(distance)
+{
+    elements.odometer.innerText = distance.toFixed(1) + ' Miles';
+}
+
+// Script ada di akhir <body>, jadi elemen sudah tersedia
+['mood', 'speed', 'unit', 'rpm', 'fuel', 'fuelbar', 'health', 'healthbar', 'gear',
+ 'engine', 'headlights', 'seatbelts', 'left', 'right', 'odometer']
+    .forEach(id => elements[id] = document.getElementById(id));
+elements.root = document.querySelector('.speedometer');
+</script>
+<script>
+// Atur lewat link: ?size=1.6&x=28&y=60  |  Geser: drag, Resize: scroll, Reset: klik 2x
+(() => {
+    const el = document.querySelector('.speedometer');
+    const q = new URLSearchParams(location.search);
+    const num = (k, d) => q.has(k) && isFinite(+q.get(k)) ? +q.get(k) : d;
+    const base = { s: num('size', 1.35), x: num('x', 28), y: num('y', 60) };
+    const key = 'momo-pos' + location.search;
+    let pos = { ...base }, drag = null;
+    try { pos = { ...base, ...JSON.parse(localStorage.getItem(key)) }; } catch (e) {}
+    const clamp = (v, a, b) => Math.min(Math.max(v, a), Math.max(a, b));
+    function apply() {
+        pos.s = clamp(pos.s, 0.7, 2.5);
+        pos.x = clamp(pos.x, 0, innerWidth - el.offsetWidth * pos.s);
+        pos.y = clamp(pos.y, 0, innerHeight - el.offsetHeight * pos.s);
+        Object.assign(el.style, { transform: `scale(${pos.s})`, right: pos.x + 'px', bottom: pos.y + 'px' });
+    }
+    const save = () => { try { localStorage.setItem(key, JSON.stringify(pos)); } catch (e) {} };
+    el.addEventListener('pointerdown', e => { drag = { x: e.clientX + pos.x, y: e.clientY + pos.y }; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', e => { if (drag) { pos.x = drag.x - e.clientX; pos.y = drag.y - e.clientY; apply(); } });
+    el.addEventListener('pointerup', () => { drag = null; save(); });
+    el.addEventListener('wheel', e => { e.preventDefault(); pos.s += e.deltaY < 0 ? 0.05 : -0.05; apply(); save(); }, { passive: false });
+    el.addEventListener('dblclick', () => { pos = { ...base }; apply(); save(); });
+    addEventListener('resize', apply);
+    apply();
+})();
+</script>
+</body>
+</html>
